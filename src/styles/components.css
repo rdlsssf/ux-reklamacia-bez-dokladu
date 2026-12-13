@@ -354,6 +354,7 @@
 }
 
 .summary__content {
+  margin: 0;
   flex: 1;
   min-width: 0;
   display: flex;

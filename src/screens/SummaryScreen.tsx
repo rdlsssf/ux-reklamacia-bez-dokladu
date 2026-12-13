@@ -82,19 +82,19 @@ export function SummaryScreen() {
       }
     >
       <p>Skontrolujte údaje pred odoslaním. Každú časť môžete zmeniť.</p>
-      <dl className="summary">
+      <div className="summary">
         {rows.map((row) => (
           <div className="summary__row" key={row.label}>
-            <div className="summary__content">
+            <dl className="summary__content">
               <dt className="summary__label">{row.label}</dt>
               <dd className="summary__value">{row.value}</dd>
-            </div>
+            </dl>
             <Button variant="subtle" size="small" onClick={() => edit(row.edit)} aria-label={`Zmeniť – ${row.label}`}>
               Zmeniť
             </Button>
           </div>
         ))}
-      </dl>
+      </div>
       {incomplete.length > 0 && (
         <Notification variant="danger">
           Pred odoslaním doplňte: {incomplete.map((row) => row.label).join(', ')}.
