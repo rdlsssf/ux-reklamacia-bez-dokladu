@@ -20,15 +20,17 @@ export function Button({
   type = 'button',
   className = '',
   children,
-  disabled,
+  onClick,
   ...props
 }: ButtonProps) {
+  // Počas načítania používame aria-disabled namiesto disabled, aby tlačidlo nestratilo fokus.
   return (
     <button
-      type={type}
+      type={loading ? 'button' : type}
       className={`button button--${variant} button--${size} ${className}`.trim()}
-      disabled={disabled || loading}
+      aria-disabled={loading || undefined}
       aria-busy={loading || undefined}
+      onClick={loading ? undefined : onClick}
       {...props}
     >
       {loading ? <span className="spinner" aria-hidden="true" /> : icon && <Icon name={icon} />}

@@ -23,8 +23,9 @@
   transition: background-color 120ms ease;
 }
 
-.button:disabled {
+.button[aria-disabled='true'] {
   cursor: progress;
+  opacity: 0.85;
 }
 
 .button--primary {
@@ -33,7 +34,7 @@
   color: var(--sds-color-text-on-brand);
 }
 
-.button--primary:hover:not(:disabled) {
+.button--primary:hover:not([aria-disabled='true']) {
   background: var(--sds-color-background-brand-hover);
 }
 
@@ -43,7 +44,7 @@
   color: var(--sds-color-text-default);
 }
 
-.button--neutral:hover:not(:disabled) {
+.button--neutral:hover:not([aria-disabled='true']) {
   background: var(--sds-color-background-neutral-hover);
 }
 

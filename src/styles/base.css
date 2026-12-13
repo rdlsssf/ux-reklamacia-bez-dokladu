@@ -38,8 +38,8 @@ textarea {
   outline-offset: 2px;
 }
 
-/* Nadpis obrazovky dostáva fokus programovo – nechceme pri ňom rámček. */
-[tabindex='-1']:focus:not(:focus-visible) {
+/* Nadpis obrazovky dostáva fokus programovo (pre čítačky) – nie je ovládací prvok, preto bez rámčeka. */
+h1[tabindex='-1']:focus {
   outline: none;
 }
 
