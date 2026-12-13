@@ -1,0 +1,225 @@
+/* Rozloženie aplikácie: mobil (jeden stĺpec na celú šírku) → desktop (panel + priebeh krokov). */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sds-space-200) var(--sds-space-400);
+  padding: var(--sds-space-300) var(--sds-space-400);
+  border-bottom: var(--sds-stroke) solid var(--sds-color-border-default);
+  background: var(--sds-color-background-default);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sds-space-200);
+  font-weight: var(--sds-font-weight-strong);
+}
+
+.topbar__scenario {
+  display: flex;
+  align-items: center;
+  gap: var(--sds-space-300);
+  font-size: var(--sds-font-size-small);
+}
+
+.topbar__link {
+  min-height: var(--sds-control-height);
+  display: inline-flex;
+  align-items: center;
+  color: var(--sds-color-text-default);
+  text-underline-offset: 0.2em;
+}
+
+.layout {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.panel {
+  min-height: calc(100dvh - 4.5rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--sds-color-background-default);
+}
+
+/* ---------- Obrazovka ---------- */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-600);
+  padding: var(--sds-space-600);
+}
+
+.screen__header {
+  display: flex;
+  align-items: center;
+  gap: var(--sds-space-300);
+  min-height: var(--sds-control-height);
+}
+
+.screen__title {
+  flex: 1;
+  font-size: var(--sds-font-size-medium);
+  font-weight: var(--sds-font-weight-strong);
+  line-height: 1.4;
+}
+
+.screen__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-600);
+}
+
+.screen__lead {
+  font-size: var(--sds-font-size-heading);
+  font-weight: var(--sds-font-weight-strong);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Akcie ostávajú na mobile prichytené pri spodnom okraji, aby boli vždy na dosah palca. */
+.screen__actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sds-space-300);
+  margin: 0 calc(var(--sds-space-600) * -1) calc(var(--sds-space-600) * -1);
+  padding: var(--sds-space-400) var(--sds-space-600) var(--sds-space-600);
+  background: var(--sds-color-background-default);
+  box-shadow: 0 -1px 0 var(--sds-color-border-default);
+}
+
+.screen__actions .button {
+  flex: 1 1 9rem;
+}
+
+/* ---------- Priebeh krokov (len širšie obrazovky) ---------- */
+.progress {
+  display: none;
+}
+
+.progress__title {
+  margin-bottom: var(--sds-space-400);
+  font-size: var(--sds-font-size-medium);
+  font-weight: var(--sds-font-weight-strong);
+}
+
+.progress__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-200);
+}
+
+.progress__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sds-space-300);
+  padding: var(--sds-space-200) var(--sds-space-300);
+  border-radius: var(--sds-radius-200);
+}
+
+.progress__number {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: var(--sds-stroke) solid var(--sds-color-border-strong);
+  border-radius: 50%;
+  font-size: var(--sds-font-size-small);
+}
+
+.progress__item--done .progress__number,
+.progress__item--current .progress__number {
+  border-color: var(--sds-color-background-brand);
+  background: var(--sds-color-background-brand);
+  color: var(--sds-color-text-on-brand);
+}
+
+.progress__item--current {
+  background: var(--sds-color-background-default);
+  font-weight: var(--sds-font-weight-strong);
+}
+
+/* ---------- Výber scenára ---------- */
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space-600);
+  padding: var(--sds-space-600);
+}
+
+.picker__title {
+  font-size: var(--sds-font-size-heading);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.picker__list {
+  display: grid;
+  gap: var(--sds-space-400);
+}
+
+.picker__list .card .button {
+  align-self: flex-start;
+  margin-top: var(--sds-space-200);
+}
+
+@media (min-width: 40rem) {
+  .layout {
+    padding: var(--sds-space-800) var(--sds-space-600);
+  }
+
+  .panel {
+    min-height: 0;
+    max-width: 36rem;
+    margin: 0 auto;
+    border: var(--sds-stroke) solid var(--sds-color-border-secondary);
+    border-radius: var(--sds-radius-400);
+    overflow: clip;
+  }
+
+  .screen {
+    min-height: 40rem;
+  }
+
+  .screen__actions {
+    position: static;
+    box-shadow: none;
+    padding-top: 0;
+  }
+
+  .picker__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout--flow {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 36rem);
+    justify-content: center;
+    align-items: start;
+    gap: var(--sds-space-800);
+  }
+
+  .layout--flow .panel {
+    margin: 0;
+  }
+
+  .progress {
+    display: block;
+    position: sticky;
+    top: var(--sds-space-800);
+  }
+}
