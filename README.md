@@ -10,7 +10,7 @@ Nemá backend: údaje, súbory, nahrávanie a číslo reklamácie sú lokálne s
 
 ## Videoprezentácia
 
-**Video (max. 3 min):** <https://youtube.com/shorts/1dODARtCjLQ>
+**Video (max. 3 min):** <https://www.youtube.com/watch?v=1dODARtCjLQ>
 
 Video ukazuje hlavný scenár PP01, problémový scenár PP02 a responzivitu (mobil aj desktop).
 
