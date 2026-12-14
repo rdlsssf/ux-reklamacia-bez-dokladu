@@ -10,7 +10,7 @@ Nemá backend: údaje, súbory, nahrávanie a číslo reklamácie sú lokálne s
 
 ## Videoprezentácia
 
-**Video (max. 3 min):** VIDEO_URL
+**Video (max. 3 min):** <https://youtube.com/shorts/1dODARtCjLQ>
 
 Video ukazuje hlavný scenár PP01, problémový scenár PP02 a responzivitu (mobil aj desktop).
 
@@ -19,7 +19,7 @@ Video ukazuje hlavný scenár PP01, problémový scenár PP02 a responzivitu (mo
 Potrebný je [Node.js](https://nodejs.org/) vo verzii 20.19 alebo novšej (alebo 22.12+).
 
 ```bash
-git clone <adresa-tohto-repozitára>
+git clone https://github.com/rdlsssf/ux-reklamacia-bez-dokladu.git
 cd ux-reklamacia-bez-dokladu
 npm install
 npm run dev
@@ -96,7 +96,7 @@ takže sa neoverilo správanie pri veľkých súboroch a pomalom pripojení.
 | Údaje pri chybe ostali len na obrázku. | Údaje sa skutočne zachovajú (stav aplikácie + `sessionStorage`) a hláška to potvrdí. |
 | Polia sa nedali validovať. | Validácia povinných polí a dátumu, chyba pri poli, fokus na prvú chybu. |
 | „Zmeniť“ v zhrnutí neviedlo nikam. | „Zmeniť“ otvorí príslušný krok a „Uložiť a späť na zhrnutie“ vráti používateľa späť. |
-| Pevný rám telefónu 390 px. | Responzívne rozloženie: mobil na celú šírku s akciami pri spodnom okraji, desktop s panelom priebehu krokov. |
+| Pevný rám telefónu 390 px. | Responzívne rozloženie: mobil na celú šírku s akciami pri spodnom okraji, desktop s panelom priebehu krokov, širšou formou a voľbami aj zhrnutím v dvoch stĺpcoch. |
 | Na PP01-7 bola šípka späť. | Šípka späť je na potvrdení zámerne vynechaná – odoslanú reklamáciu nemožno vrátiť do úprav. |
 
 **Prístupnosť:** viditeľné popisy polí, chyby prepojené cez `aria-describedby` a `aria-invalid`,

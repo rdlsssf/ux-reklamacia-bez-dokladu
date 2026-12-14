@@ -1,12 +1,20 @@
 /* Rozloženie aplikácie: mobil (jeden stĺpec na celú šírku) → desktop (panel + priebeh krokov). */
 
+/* Obal appky: panel vyplní zvyšok výšky pod hlavičkou, aj keď sa hlavička zalomí. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
 .topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--sds-space-200) var(--sds-space-400);
-  padding: var(--sds-space-300) var(--sds-space-400);
+  padding: var(--sds-space-300) max(var(--sds-space-400), env(safe-area-inset-right)) var(--sds-space-300)
+    max(var(--sds-space-400), env(safe-area-inset-left));
   border-bottom: var(--sds-stroke) solid var(--sds-color-border-default);
   background: var(--sds-color-background-default);
 }
@@ -34,13 +42,18 @@
 }
 
 .layout {
+  --screen-pad: var(--sds-space-400);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 64rem;
+  max-width: 72rem;
   margin: 0 auto;
 }
 
 .panel {
-  min-height: calc(100dvh - 4.5rem);
+  flex: 1;
+  width: 100%;
   display: flex;
   flex-direction: column;
   background: var(--sds-color-background-default);
@@ -52,7 +65,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--sds-space-600);
-  padding: var(--sds-space-600);
+  padding: var(--screen-pad);
 }
 
 .screen__header {
@@ -90,8 +103,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--sds-space-300);
-  margin: 0 calc(var(--sds-space-600) * -1) calc(var(--sds-space-600) * -1);
-  padding: var(--sds-space-400) var(--sds-space-600) var(--sds-space-600);
+  margin: 0 calc(var(--screen-pad) * -1) calc(var(--screen-pad) * -1);
+  padding: var(--sds-space-300) var(--screen-pad) max(var(--sds-space-400), env(safe-area-inset-bottom));
   background: var(--sds-color-background-default);
   box-shadow: 0 -1px 0 var(--sds-color-border-default);
 }
@@ -156,7 +169,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--sds-space-600);
-  padding: var(--sds-space-600);
+  padding: var(--screen-pad);
 }
 
 .picker__title {
@@ -172,17 +185,35 @@
 
 .picker__list .card .button {
   align-self: flex-start;
-  margin-top: var(--sds-space-200);
+  margin-top: auto;
+}
+
+.picker__list .card__body {
+  flex: 1;
+}
+
+/* ---------- Telefón: kompaktná hlavička ---------- */
+@media (max-width: 39.99rem) {
+  .topbar__scenario {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .topbar__link {
+    flex: none;
+  }
 }
 
 @media (min-width: 40rem) {
   .layout {
+    --screen-pad: var(--sds-space-800);
     padding: var(--sds-space-800) var(--sds-space-600);
   }
 
   .panel {
+    flex: none;
     min-height: 0;
-    max-width: 36rem;
+    max-width: 44rem;
     margin: 0 auto;
     border: var(--sds-stroke) solid var(--sds-color-border-secondary);
     border-radius: var(--sds-radius-400);
@@ -190,36 +221,81 @@
   }
 
   .screen {
-    min-height: 40rem;
+    min-height: 36rem;
   }
 
   .screen__actions {
     position: static;
     box-shadow: none;
-    padding-top: 0;
+    padding-block: 0 var(--screen-pad);
+    justify-content: flex-end;
+  }
+
+  .screen__actions .button {
+    flex: 0 1 auto;
+    min-width: 14rem;
   }
 
   .picker__list {
     grid-template-columns: 1fr 1fr;
   }
+
+  /* Výber scenára: karty ležia priamo na pozadí stránky, bez karty v karte. */
+  .layout:not(.layout--flow) .panel {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .picker {
+    padding-inline: 0;
+  }
 }
 
+/* ---------- Počítač ---------- */
 @media (min-width: 64rem) {
+  /* Obsah hlavičky lícuje so stĺpcom stránky aj na širokom monitore. */
+  .topbar {
+    padding-inline: max(var(--sds-space-600), (100% - 72rem) / 2 + var(--sds-space-600));
+  }
+
   .layout--flow {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 36rem);
+    grid-template-columns: 16rem minmax(0, 48rem);
     justify-content: center;
+    align-content: start;
     align-items: start;
     gap: var(--sds-space-800);
   }
 
   .layout--flow .panel {
+    max-width: none;
     margin: 0;
+  }
+
+  .layout:not(.layout--flow) .panel {
+    max-width: 60rem;
   }
 
   .progress {
     display: block;
     position: sticky;
     top: var(--sds-space-800);
+  }
+
+  .radio-group,
+  .summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+  }
+
+  .radio-group .radio__label {
+    height: 100%;
+  }
+
+  .radio-group > .field__error {
+    grid-column: 1 / -1;
   }
 }
